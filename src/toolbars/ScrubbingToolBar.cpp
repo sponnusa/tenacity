@@ -70,7 +70,7 @@ ScrubbingToolBar::~ScrubbingToolBar()
 ScrubbingToolBar &ScrubbingToolBar::Get( TenacityProject &project )
 {
    auto &toolManager = ToolManager::Get( project );
-   return *static_cast<ScrubbingToolBar*>( toolManager.GetToolBar(ScrubbingBarID) );
+   return *dynamic_cast<ScrubbingToolBar*>( toolManager.GetToolBar(ScrubbingBarID) );
 }
 
 const ScrubbingToolBar &ScrubbingToolBar::Get( const TenacityProject &project )

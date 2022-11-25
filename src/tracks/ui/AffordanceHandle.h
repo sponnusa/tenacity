@@ -20,7 +20,7 @@ public:
     void Enter(bool forward, TenacityProject* pProject) override;
     HitTestPreview Preview(const TrackPanelMouseState& mouseState, TenacityProject* pProject) override;
 
-    AffordanceHandle(const std::shared_ptr<Track>& track);
+    explicit AffordanceHandle(const std::shared_ptr<Track>& track);
 
     Result Click(const TrackPanelMouseEvent& evt, TenacityProject* pProject) override;
     Result Release(const TrackPanelMouseEvent& event, TenacityProject* pProject, wxWindow* pParent) override;

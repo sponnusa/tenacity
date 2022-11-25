@@ -47,7 +47,7 @@ class CommandBuilder
       CommandBuilder(TenacityProject *project, const wxString &cmdName,
                      const wxString &cmdParams);
       ~CommandBuilder();
-      bool WasValid();
+      [[nodiscard]] bool WasValid() const;
       OldStyleCommandPointer GetCommand();
       wxString GetResponse();
 };

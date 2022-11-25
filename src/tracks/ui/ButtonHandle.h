@@ -27,8 +27,8 @@ class TENACITY_DLL_API ButtonHandle /* not final */ : public UIHandle
    ButtonHandle(const ButtonHandle&) = delete;
 
 public:
-   std::shared_ptr<Track> GetTrack() const { return mpTrack.lock(); }
-   bool IsClicked() const { return mIsClicked; }
+   [[nodiscard]] std::shared_ptr<Track> GetTrack() const { return mpTrack.lock(); }
+   [[nodiscard]] bool IsClicked() const { return mIsClicked; }
 
 protected:
    explicit ButtonHandle
@@ -36,7 +36,7 @@ protected:
 
    ButtonHandle &operator=(const ButtonHandle&) = default;
 
-   virtual ~ButtonHandle();
+   ~ButtonHandle() override;
 
    // This NEW abstract virtual simplifies the duties of further subclasses.
    // This class will decide whether to refresh the clicked cell for button state
@@ -49,25 +49,25 @@ protected:
    virtual TranslatableString Tip(
       const wxMouseState &state, TenacityProject &project) const = 0;
 
-   void Enter(bool forward, TenacityProject *) final override;
+   void Enter(bool forward, TenacityProject *) final ;
 
    Result Click
       (const TrackPanelMouseEvent &event, TenacityProject *pProject)
-      final override;
+      final ;
 
    Result Drag
       (const TrackPanelMouseEvent &event, TenacityProject *pProject)
-      final override;
+      final ;
 
    HitTestPreview Preview
       (const TrackPanelMouseState &state, TenacityProject *pProject)
-      final override;
+      final ;
 
    Result Release
       (const TrackPanelMouseEvent &event, TenacityProject *pProject,
-       wxWindow *pParent) final override;
+       wxWindow *pParent) final ;
 
-   Result Cancel(TenacityProject *pProject) final override;
+   Result Cancel(TenacityProject *pProject) final ;
 
    std::weak_ptr<Track> mpTrack;
    wxRect mRect;

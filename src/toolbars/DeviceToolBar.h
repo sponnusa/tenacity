@@ -25,8 +25,8 @@ class DeviceToolBar final : public ToolBar {
 
  public:
 
-   DeviceToolBar( TenacityProject &project );
-   virtual ~DeviceToolBar();
+  DeviceToolBar( TenacityProject &project );
+   ~DeviceToolBar() override;
 
    static DeviceToolBar &Get( TenacityProject &project );
    static const DeviceToolBar &Get( const TenacityProject &project );
@@ -67,7 +67,7 @@ class DeviceToolBar final : public ToolBar {
    void SetDevices(const DeviceSourceMap *in, const DeviceSourceMap *out);
    void SetNames();
    void RegenerateTooltips() override;
-   void ShowComboDialog(wxChoice *combo, const TranslatableString &title);
+   static void ShowComboDialog(wxChoice *combo, const TranslatableString &title);
 
    wxChoice *mInput;
    wxChoice *mOutput;

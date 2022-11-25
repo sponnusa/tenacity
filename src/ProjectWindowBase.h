@@ -27,7 +27,7 @@ public:
    ~ProjectWindowBase() override;
 
    TenacityProject &GetProject() { return mProject; }
-   const TenacityProject &GetProject() const { return mProject; }
+   [[nodiscard]] const TenacityProject &GetProject() const { return mProject; }
 
 protected:
    TenacityProject &mProject;

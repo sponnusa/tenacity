@@ -41,7 +41,7 @@ class ScrubbingToolBar final : public ToolBar {
 public:
 
    ScrubbingToolBar( TenacityProject &project );
-   virtual ~ScrubbingToolBar();
+   ~ScrubbingToolBar() override;
 
    static ScrubbingToolBar &Get( TenacityProject &project );
    static const ScrubbingToolBar &Get( const TenacityProject &project );
