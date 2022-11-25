@@ -34,11 +34,11 @@ struct TemporarySelection {
 class TENACITY_DLL_API CommandContext {
 public:
    CommandContext(
-      TenacityProject &p
-      , const wxEvent *e = nullptr
-      , int ii = 0
-      , const CommandParameter &param = CommandParameter{}
-   );
+            TenacityProject &p
+            , const wxEvent *e = nullptr
+            , int ii = 0
+            , const CommandParameter &param = CommandParameter{}
+    );
 
    CommandContext(
       TenacityProject &p,
@@ -58,8 +58,8 @@ public:
    void StartField(const wxString &name) const;
    void EndField() const;
    void AddItem(const wxString &value , const wxString &name = {} ) const;
-   void AddBool(const bool value      , const wxString &name = {} ) const;
-   void AddItem(const double value    , const wxString &name = {} ) const;
+   void AddBool(bool value      , const wxString &name = {} ) const;
+   void AddItem(double value    , const wxString &name = {} ) const;
 
    TenacityProject &project;
    std::unique_ptr<CommandOutputTargets> pOutput;

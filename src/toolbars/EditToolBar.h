@@ -73,7 +73,7 @@ class EditToolBar final : public ToolBar {
  public:
 
    EditToolBar( TenacityProject &project );
-   virtual ~EditToolBar();
+   ~EditToolBar() override;
 
    void Create(wxWindow *parent) override;
 

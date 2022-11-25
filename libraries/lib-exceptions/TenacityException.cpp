@@ -13,6 +13,7 @@
 #include "TenacityException.h"
 
 #include <atomic>
+#include <utility>
 #include "BasicUI.h"
 
 TenacityException::TenacityException()
@@ -51,8 +52,8 @@ void TenacityException::EnqueueAction(
 std::atomic<int> sOutstandingMessages {};
 
 MessageBoxException::MessageBoxException(
-  ExceptionType exceptionType_, const TranslatableString& caption_)
-   : caption { caption_ }
+  ExceptionType exceptionType_, TranslatableString  caption_)
+   : caption {std::move( caption_ )}
    , exceptionType { exceptionType_ }
 {
   if (!caption.empty())

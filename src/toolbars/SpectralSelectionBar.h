@@ -30,7 +30,7 @@ class SpectralSelectionBar final : public ToolBar {
 public:
 
    SpectralSelectionBar( TenacityProject &project );
-   virtual ~SpectralSelectionBar();
+   ~SpectralSelectionBar() override;
 
    static SpectralSelectionBar &Get( TenacityProject &project );
    static const SpectralSelectionBar &Get( const TenacityProject &project );

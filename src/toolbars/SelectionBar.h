@@ -47,7 +47,7 @@ class TENACITY_DLL_API SelectionBar final : public ToolBar {
 
  public:
    SelectionBar( TenacityProject &project );
-   virtual ~SelectionBar();
+   ~SelectionBar() override;
 
    static SelectionBar &Get( TenacityProject &project );
    static const SelectionBar &Get( const TenacityProject &project );

@@ -218,7 +218,7 @@ struct TrackPositioner final : ClientData::Base, wxEvtHandler
    }
 };
 
-static const TenacityProject::AttachedObjects::RegisteredFactory key{
+const TenacityProject::AttachedObjects::RegisteredFactory key{
   []( TenacityProject &project ){
      return std::make_shared< TrackPositioner >( project );
    }

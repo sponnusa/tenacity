@@ -5,7 +5,7 @@
 ### Linux
 
 Most distributions do not package all of Tenacity's dependencies (yet).
-wxWidgets 3.1 is required for building Tenacity but many distributions only
+wxWidgets 3.1 or later is required for building Tenacity but many distributions only
 package wxWidgets 3.0. [PortMidi](https://github.com/mixxxdj/portmidi) and
 [PortSMF](https://github.com/tenacityteam/portsmf) are required for MIDI support
 but some distributions do not package PortSMF (Tenacity can still build without
@@ -14,6 +14,9 @@ optional dependency used for time stretching that is not available in many Linux
 distribution package managers either. Optionally,
 [vcpkg can be used](#vcpkg-on-Linux) to build dependencies from source which
 may be helpful if your distribution is missing some packages.
+
+**Note**: Building wxWidgets as a static library does **NOT** work! You will need to build
+it as a shared library.
 
 Installing ccache and ninja-build is highly recommended for faster builds but
 not required. CMake will automatically use ccache if it is installed.

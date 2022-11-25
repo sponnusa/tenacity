@@ -34,7 +34,7 @@ class TENACITY_DLL_API ControlToolBar final : public ToolBar {
  public:
 
    ControlToolBar( TenacityProject &project );
-   virtual ~ControlToolBar();
+   ~ControlToolBar() override;
 
    static ControlToolBar *Find( TenacityProject &project );
    static ControlToolBar &Get( TenacityProject &project );

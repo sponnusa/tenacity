@@ -23,7 +23,7 @@ class TimeToolBar final : public ToolBar
 {
 public:
    TimeToolBar(TenacityProject &project);
-   virtual ~TimeToolBar();
+   ~TimeToolBar() override;
    
    static TimeToolBar &Get(TenacityProject &project);
    static const TimeToolBar &Get(const TenacityProject &project);
