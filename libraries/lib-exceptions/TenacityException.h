@@ -40,9 +40,9 @@ enum class ExceptionType
 class EXCEPTIONS_API TenacityException : public std::exception
 {
   public:
-    SaucedacityException();
-    SaucedacityException(const char* what_arg);
-    ~SaucedacityException() override;
+    TenacityException();
+    TenacityException(const char* what_arg);
+    ~TenacityException() override;
 
     //! Don't allow moves of this class or subclasses
     // see https://bugzilla.audacityteam.org/show_bug.cgi?id=2442

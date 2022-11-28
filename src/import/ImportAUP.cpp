@@ -92,7 +92,6 @@ public:
    AUPImportFileHandle(const FilePath &name,
                         TenacityProject *project);
    ~AUPImportFileHandle() override;
->>>>>>> 54582df4e (Code refactoring)
 
    TranslatableString GetFileDescription() override;
 

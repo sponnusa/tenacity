@@ -60,7 +60,6 @@ public:
    TimerRecordDialog(
       wxWindow* parent, TenacityProject &project, bool bAlreadySaved);
    ~TimerRecordDialog() override;
->>>>>>> 54582df4e (Code refactoring)
 
    void OnTimer(wxTimerEvent& event);
    ///Runs the wait for start dialog.  Returns false if the user clicks stop.
