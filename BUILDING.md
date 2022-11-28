@@ -4,8 +4,8 @@
 
 ### Linux
 
-Most distributions do not package all of Saucedacity's dependencies (yet).
-wxWidgets 3.1 or later is required for building Saucedacity but many distributions only
+Most distributions do not package all of Tenacity's dependencies (yet).
+wxWidgets 3.1 or later is required for building Tenacity but many distributions only
 package wxWidgets 3.0. [PortMidi](https://github.com/mixxxdj/portmidi) and
 [PortSMF](https://github.com/tenacityteam/portsmf) are required for MIDI support
 but some distributions do not package PortSMF (Tenacity can still build without
