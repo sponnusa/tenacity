@@ -422,8 +422,8 @@ namespace MenuTable {
    struct TENACITY_DLL_API MenuSection {
       virtual ~MenuSection();
    };
-   struct TENACITY_DLL_API WholeMenu {
-      explicit WholeMenu( bool extend = false ) : extension{ extend }  {}
+   struct SAUCEDACITY_DLL_API WholeMenu {
+      WholeMenu( bool extend = false ) : extension{ extend }  {}
       virtual ~WholeMenu();
       bool extension;
    };
