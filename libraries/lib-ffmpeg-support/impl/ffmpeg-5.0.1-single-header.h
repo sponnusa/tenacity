@@ -1,17 +1,17 @@
 // This header was generated from the FFMPEG headers
 #pragma once
 
-#include <stdlib.h>
-#include <stdarg.h>
-#include <limits.h>
-#include <stdint.h>
-#include <inttypes.h>
-#include <time.h>
-#include <stddef.h>
-#include <math.h>
-#include <string.h>
-#include <errno.h>
-#include <stdio.h>
+#include <cstdlib>
+#include <cstdarg>
+#include <climits>
+#include <cstdint>
+#include <cinttypes>
+#include <ctime>
+#include <cstddef>
+#include <cmath>
+#include <cstring>
+#include <cerrno>
+#include <cstdio>
 
 #define AVCODEC_AVCODEC_H
 
@@ -19,7 +19,7 @@
 
 #define AVUTIL_AVUTIL_H
 
-unsigned avutil_version(void);
+unsigned avutil_version();
 
 const char* av_version_info(void);
 
@@ -118,7 +118,7 @@ char av_get_picture_type_char(enum AVPictureType pict_type);
 #define FFMIN(a,b) ((a) > (b) ? (b) : (a))
 #define FFMIN3(a,b,c) FFMIN(FFMIN(a,b),c)
 
-#define FFSWAP(type,a,b) do{type SWAP_tmp= b; b= a; a= SWAP_tmp;}while(0)
+#define FFSWAP(type,a,b) do{type SWAP_tmp= b; (b)= a; (a)= SWAP_tmp;}while(0)
 #define FF_ARRAY_ELEMS(a) (sizeof(a) / sizeof((a)[0]))
 
 #define MKTAG(a,b,c,d)   ((a) | ((b) << 8) | ((c) << 16) | ((unsigned)(d) << 24))
@@ -345,28 +345,28 @@ static av_always_inline av_const int av_parity_c(uint32_t v)
 #define GET_UTF8(val, GET_BYTE, ERROR)\
     val= (GET_BYTE);\
     {\
-        uint32_t top = (val & 128) >> 1;\
-        if ((val & 0xc0) == 0x80 || val >= 0xFE)\
+        uint32_t top = ((val) & 128) >> 1;\
+        if (((val) & 0xc0) == 0x80 || (val) >= 0xFE)\
             {ERROR}\
-        while (val & top) {\
+        while ((val) & top) {\
             unsigned int tmp = (GET_BYTE) - 128;\
             if(tmp>>6)\
                 {ERROR}\
-            val= (val<<6) + tmp;\
+            (val)= ((val)<<6) + tmp;\
             top <<= 5;\
         }\
-        val &= (top << 1) - 1;\
+        (val) &= (top << 1) - 1;\
     }
 
 #define GET_UTF16(val, GET_16BIT, ERROR)\
     val = (GET_16BIT);\
     {\
-        unsigned int hi = val - 0xD800;\
+        unsigned int hi = (val) - 0xD800;\
         if (hi < 0x800) {\
-            val = (GET_16BIT) - 0xDC00;\
-            if (val > 0x3FFU || hi > 0x3FFU)\
+            (val) = (GET_16BIT) - 0xDC00;\
+            if ((val) > 0x3FFU || hi > 0x3FFU)\
                 {ERROR}\
-            val += (hi<<10) + 0x10000;\
+            (val) += (hi<<10) + 0x10000;\
         }\
     }\
 
@@ -375,16 +375,16 @@ static av_always_inline av_const int av_parity_c(uint32_t v)
         int bytes, shift;\
         uint32_t in = val;\
         if (in < 0x80) {\
-            tmp = in;\
+            (tmp) = in;\
             PUT_BYTE\
         } else {\
             bytes = (av_log2(in) + 4) / 5;\
             shift = (bytes - 1) * 6;\
-            tmp = (256 - (256 >> bytes)) | (in >> shift);\
-            PUT_BYTE\
+            (tmp) = (256 - (256 >> bytes)) | (in >> shift);\
+            (PUT_BYTE)\
             while (shift >= 6) {\
                 shift -= 6;\
-                tmp = 0x80 | ((in >> shift) & 0x3f);\
+                (tmp) = 0x80 | ((in >> shift) & 0x3f);\
                 PUT_BYTE\
             }\
         }\
@@ -394,10 +394,10 @@ static av_always_inline av_const int av_parity_c(uint32_t v)
     {\
         uint32_t in = val;\
         if (in < 0x10000) {\
-            tmp = in;\
+            (tmp) = in;\
             PUT_16BIT\
         } else {\
-            tmp = 0xD800 | ((in - 0x10000) >> 10);\
+            (tmp) = 0xD800 | ((in - 0x10000) >> 10);\
             PUT_16BIT\
             tmp = 0xDC00 | ((in - 0x10000) & 0x3FF);\
             PUT_16BIT\
@@ -712,7 +712,7 @@ typedef struct AVClass {
     const struct AVClass* (*child_class_iterate)(void** iter);
 } AVClass;
 
-#define AV_LOG_QUIET    -8
+#define AV_LOG_QUIET    (-8)
 
 #define AV_LOG_PANIC     0
 
@@ -740,7 +740,7 @@ void av_log_once(void* avcl, int initial_level, int subsequent_level, int* state
 
 void av_vlog(void* avcl, int level, const char* fmt, va_list vl);
 
-int av_log_get_level(void);
+int av_log_get_level();
 
 void av_log_set_level(int level);
 
@@ -763,7 +763,7 @@ int av_log_format_line2(void* ptr, int level, const char* fmt, va_list vl,
 #define AV_LOG_PRINT_LEVEL 2
 
 void av_log_set_flags(int arg);
-int av_log_get_flags(void);
+int av_log_get_flags();
 
 #define AVUTIL_PIXFMT_H
 
@@ -1222,7 +1222,7 @@ unsigned av_int_list_length_for_size(unsigned elsize,
 
 FILE* av_fopen_utf8(const char* path, const char* mode);
 
-AVRational av_get_time_base_q(void);
+AVRational av_get_time_base_q();
 
 #define AV_FOURCC_MAX_STRING_SIZE 32
 
@@ -2925,7 +2925,7 @@ typedef struct AVCodecContext {
     int global_quality;
 
     int compression_level;
-#define FF_COMPRESSION_DEFAULT -1
+#define FF_COMPRESSION_DEFAULT (-1)
 
     int flags;
 
@@ -3139,8 +3139,8 @@ typedef struct AVCodecContext {
 #define FF_COMPLIANCE_VERY_STRICT   2
 #define FF_COMPLIANCE_STRICT        1
 #define FF_COMPLIANCE_NORMAL        0
-#define FF_COMPLIANCE_UNOFFICIAL   -1
-#define FF_COMPLIANCE_EXPERIMENTAL -2
+#define FF_COMPLIANCE_UNOFFICIAL   (-1)
+#define FF_COMPLIANCE_EXPERIMENTAL (-2)
 
     int error_concealment;
 #define FF_EC_GUESS_MVS   1
@@ -3382,7 +3382,7 @@ typedef struct AVCodecContext {
     char* sub_charenc;
 
     int sub_charenc_mode;
-#define FF_SUB_CHARENC_MODE_DO_NOTHING  -1
+#define FF_SUB_CHARENC_MODE_DO_NOTHING  (-1)
 #define FF_SUB_CHARENC_MODE_AUTOMATIC    0
 #define FF_SUB_CHARENC_MODE_PRE_DECODER  1
 #define FF_SUB_CHARENC_MODE_IGNORE       2
@@ -3525,7 +3525,7 @@ typedef struct AVSubtitle {
     int64_t pts;
 } AVSubtitle;
 
-unsigned avcodec_version(void);
+unsigned avcodec_version();
 
 const char* avcodec_configuration(void);
 
@@ -4189,7 +4189,7 @@ const char* av_disposition_to_string(int disposition);
 
 #define AV_PTS_WRAP_IGNORE      0
 #define AV_PTS_WRAP_ADD_OFFSET  1
-#define AV_PTS_WRAP_SUB_OFFSET  -1
+#define AV_PTS_WRAP_SUB_OFFSET  (-1)
 
 typedef struct AVStream {
     int index;
@@ -4379,7 +4379,7 @@ typedef struct AVFormatContext {
     int max_ts_probe;
 
     int avoid_negative_ts;
-#define AVFMT_AVOID_NEG_TS_AUTO             -1
+#define AVFMT_AVOID_NEG_TS_AUTO             (-1)
 #define AVFMT_AVOID_NEG_TS_MAKE_NON_NEGATIVE 1
 #define AVFMT_AVOID_NEG_TS_MAKE_ZERO         2
 
@@ -4457,15 +4457,15 @@ void av_format_inject_global_side_data(AVFormatContext* s);
 
 enum AVDurationEstimationMethod av_fmt_ctx_get_duration_estimation_method(const AVFormatContext* ctx);
 
-unsigned avformat_version(void);
+unsigned avformat_version();
 
 const char* avformat_configuration(void);
 
 const char* avformat_license(void);
 
-int avformat_network_init(void);
+int avformat_network_init();
 
-int avformat_network_deinit(void);
+int avformat_network_deinit();
 
 const AVOutputFormat* av_muxer_iterate(void** opaque);
 
