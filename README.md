@@ -42,7 +42,7 @@ Nevertheless, the goal of this project is to pick up what the original developer
 
 You can find the latest release here: https://codeberg.org/tenacityteam/tenacity/releases.
 
-Additionally, the following unavailable packages are available for you to try the latest nightly versions of Tenacity:
+Additionally, the following unofficial packages are available for you to try the latest nightly versions of Tenacity:
 https://community.chocolatey.org/packages/tenacity
 **Windows**:
 - [Unofficial Tenacity Chocolatey Package](https://community.chocolatey.org/packages/tenacity)
