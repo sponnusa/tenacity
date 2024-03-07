@@ -11,12 +11,15 @@
 #ifndef __AUDACITY_PLAYBACK_SCHEDULE__
 #define __AUDACITY_PLAYBACK_SCHEDULE__
 
+#include "MemoryX.h"
 #include <atomic>
 #include <vector>
 
 struct AudioIOStartStreamOptions;
 class BoundedEnvelope;
 using PRCrossfadeData = std::vector< std::vector < float > >;
+
+constexpr size_t TimeQueueGrainSize = 2000;
 
 struct RecordingSchedule {
    double mPreRoll{};
@@ -65,7 +68,46 @@ struct TENACITY_DLL_API PlaybackSchedule {
    // (ignoring accumulated rounding errors during playback) which fixes the 'missing sound at the end' bug
    
    const BoundedEnvelope *mEnvelope;
-   
+
+   //! A circular buffer
+   /*
+    Holds track time values corresponding to every nth sample in the
+    playback buffers, for the large n == TimeQueueGrainSize.
+
+    The "producer" is the Audio thread that fetches samples from tracks and
+    fills the playback RingBuffers.  The "consumer" is the high-latency
+    PortAudio thread that drains the RingBuffers.  The atomics in the
+    RingBuffer implement lock-free synchronization.
+
+    This other structure relies on the RingBuffer's synchronization, and adds
+    other information to the stream of samples:  which track times they
+    correspond to.
+
+    The consumer thread uses that information, and also makes known to the main
+    thread, what the last consumed track time is.  The main thread can use that
+    for other purposes such as refreshing the display of the play head position.
+    */
+   struct TimeQueue {
+      ArrayOf<double> mData;
+      size_t mSize{ 0 };
+      double mLastTime {};
+      struct Cursor {
+         size_t mIndex {};
+         size_t mRemainder {};
+      };
+      //! Aligned to avoid false sharing
+      NonInterfering<Cursor> mHead, mTail;
+
+      void Producer(
+         const PlaybackSchedule &schedule, double rate, double scrubSpeed,
+         size_t nSamples );
+      double Consumer( size_t nSamples, double rate );
+
+      //! Empty the queue and reassign the last produced time
+      /*! Assumes the producer and consumer are suspended */
+      void Prime(double time);
+   } mTimeQueue;
+
    volatile enum {
       PLAY_STRAIGHT,
       PLAY_LOOPED,
@@ -82,6 +124,26 @@ struct TENACITY_DLL_API PlaybackSchedule {
       double t0, double t1,
       const AudioIOStartStreamOptions &options,
       const RecordingSchedule *pRecordingSchedule );
+
+   /** @brief Compute signed duration (in seconds at playback) of the specified region of the track.
+    *
+    * Takes a region of the time track (specified by the unwarped time points in the project), and
+    * calculates how long it will actually take to play this region back, taking the time track's
+    * warping effects into account.
+    * @param t0 unwarped time to start calculation from
+    * @param t1 unwarped time to stop calculation at
+    * @return the warped duration in seconds, negated if `t0 > t1`
+    */
+   double ComputeWarpedLength(double t0, double t1) const;
+
+   /** @brief Compute how much unwarped time must have elapsed if length seconds of warped time has
+    * elapsed, and add to t0
+    *
+    * @param t0 The unwarped time (seconds from project start) at which to start
+    * @param length How many seconds of real time went past; signed
+    * @return The end point (in seconds from project start) as unwarped time
+    */
+   double SolveWarpedLength(double t0, double length) const;
 
    /** \brief True if the end time is before the start time */
    bool ReversedTime() const
@@ -141,10 +203,6 @@ struct TENACITY_DLL_API PlaybackSchedule {
    // taking into account whether the schedule is for looping
    double AdvancedTrackTime(
       double trackTime, double realElapsed, double speed) const;
-
-   // Use the function above in the callback after consuming samples from the
-   // playback ring buffers, during usual straight or looping play
-   void TrackTimeUpdate(double realElapsed);
 
    // Convert time between mT0 and argument to real duration, according to
    // time track if one is given; result is always nonnegative
